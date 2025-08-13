@@ -133,6 +133,25 @@ config key:
    transports: [
 ```
 
+> Note that if you are running this on a VPS with an active firewall, you
+> must also change the port in your `listen` address from `0` to one of
+> your open ports
+
+```diff
+   addresses: {
+     listen: [
++      '/ip4/0.0.0.0/tcp/1234/ws',
++      '/ip6/::/tcp/1234/ws'
+-    ]
++    ],
++     appendAnnounce: [
++       '/ip4/123.123.123.123/tcp/1234/ws'
++     ],
+   },
+   transports: [
+```
+
+
 ### Automatic configuration via UPnP
 
 If you a home user and your router supports configuring port forwarding via
